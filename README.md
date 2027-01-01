@@ -1,32 +1,77 @@
-# React + TypeScript + Vite
+# 404: SANTA FOUND
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A festive, static showcase site for the **404: SANTA FOUND** creative coding competition — made by FOSS Club SSET.
 
-Currently, two official plugins are available:
+## What's Inside
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. **Winter Night Hero** — Starry arctic sky, northern lights aurora, glowing hilltop village, 4-layer falling snow, centered `Pixelify Sans` title lockup, and a clickable **Santa & reindeer sleigh** (click him for a turbo getaway boost).
+2. **Hall of Winners (`#winners`)** — Underground timber chamber highlighting **1st**, **2nd**, two **3rd** place winners, and **3 Honorable Mentions**, flanked by holiday crew stickers.
+3. **Basement Pin Board (`#showcase`)** — Fixed-size warm walnut corkboard displaying the remaining Polaroid entries with pagination (`←` / `→`), `shake & re-pin`, and a full inspection modal (`Esc`, `←`, `→` keyboard support).
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Vite + React + TypeScript
+- Modular CSS (zero backend, 100% static client-side)
+- Bun for scripts and package management
 
-## Expanding the Oxlint configuration
+## Quick Start
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+```bash
+bun install
+bun run dev
+```
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+Other scripts:
+
+```bash
+bun run build    # Type-check and build production bundle to dist/
+bun run preview  # Preview the production build locally
+bun run lint     # Run oxlint checks
+```
+
+## Managing Submissions & Thumbnails
+
+### Submissions (`src/data/submissions.json`)
+All entries live in `src/data/submissions.json`. The site assigns sections purely by array order:
+
+- `[0]` → **1st Place**
+- `[1]` → **2nd Place**
+- `[2..3]` → **3rd Place (tie)**
+- `[4..6]` → **Honorable Mentions**
+- `[7..]` → **Basement Pin Board**
+
+Schema (`src/types/submission.ts`):
+
+```ts
+export interface Submission {
+  id: string;
+  title: string;
+  author: string;
+  description: string;
+  liveUrl: string;
+  repoUrl: string;
+  imageUrl?: string;
+  pinColor: "#c9332b" | "#26613e" | "#f0c46c" | "#e8e4dc";
+  pinType: "pushpin" | "tape";
+  rotation: number;
+  offsetX?: number;
+  offsetY?: number;
 }
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+If `liveUrl` or `repoUrl` is empty (`""`), its button is automatically hidden in the modal.
+
+### Automatic Thumbnails (`src/assets/thumbnails/`)
+Drop `.png`, `.jpg`, `.jpeg`, `.webp`, or `.avif` screenshots into `src/assets/thumbnails/` named after each entry's `author`. Matching ignores casing, spaces, hyphens, and underscores (`Athul Krishna S.jpg`, `athul-krishna-s.png`, etc. all match `"author": "Athul Krishna S"`).
+
+## Project Structure
+
+```text
+public/stickers/          Optimized WebP character & basement prop assets
+src/assets/thumbnails/    Participant screenshots (auto-matched by author name)
+src/components/           Hero, flying sleigh, winners podium, Polaroids, modal
+src/data/submissions.json Static competition entries
+src/styles/               board.css, workshop.css, basement.css
+src/types/submission.ts   Submission TypeScript interface
+src/utils/                Board helpers and automatic thumbnail loader
+```

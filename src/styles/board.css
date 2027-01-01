@@ -727,9 +727,10 @@
 
 .spec-card__header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px 10px;
   padding-bottom: 10px;
   margin-bottom: 16px;
   border-bottom: 1.5px solid rgba(201, 51, 43, 0.45);
@@ -741,6 +742,14 @@
 
 .spec-card__index {
   color: var(--accent-crimson);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.spec-card__id {
+  font-size: 0.63rem;
+  overflow-wrap: anywhere;
+  text-align: right;
 }
 
 .spec-card__description {
@@ -1182,6 +1191,17 @@
    Responsive Refinements
    ============================================================ */
 
+@media (max-width: 960px), (max-height: 820px) {
+  .modal-backdrop {
+    align-items: flex-start;
+    padding: max(16px, env(safe-area-inset-top)) 14px max(28px, env(safe-area-inset-bottom));
+  }
+
+  .modal-desk {
+    margin: auto 0;
+  }
+}
+
 @media (max-width: 960px) {
   .board-placards {
     flex-direction: column;
@@ -1197,11 +1217,18 @@
     grid-template-columns: 1fr;
     max-width: 480px;
     margin: 0 auto;
+    gap: 20px;
   }
 
   .modal-polaroid,
   .spec-card {
     transform: rotate(0deg);
+  }
+}
+
+@media (max-width: 780px) {
+  .fairy-lights {
+    height: 56px;
   }
 }
 
@@ -1226,5 +1253,80 @@
 
   .club-stamp {
     margin: 46px auto 0;
+  }
+
+  .modal-close {
+    min-height: 38px;
+    padding: 8px 14px;
+    transform: none;
+  }
+
+  .modal-polaroid {
+    padding: 14px 14px 16px;
+  }
+
+  .spec-card {
+    padding: 24px 18px 18px;
+  }
+
+  .spec-card__header {
+    font-size: 0.64rem;
+    margin-bottom: 12px;
+  }
+
+  .spec-card__id {
+    text-align: left;
+  }
+
+  .spec-card__description {
+    font-size: 0.82rem;
+    margin-bottom: 18px;
+  }
+
+  .ticket-btn {
+    min-height: 42px;
+    padding: 10px 14px;
+  }
+
+  .spec-card__nav {
+    margin-top: 18px;
+    padding-top: 12px;
+  }
+
+  .nav-slip {
+    padding: 8px 6px;
+    min-height: 40px;
+  }
+
+  .repin-stamp {
+    min-height: 40px;
+    padding: 8px 16px;
+  }
+}
+
+/* Prevent sticky hover lift on touchscreens after tapping a card */
+@media (hover: none) {
+  .polaroid:hover,
+  .podium-polaroid:hover,
+  .mention-polaroid:hover {
+    transform: rotate(var(--card-rotation, var(--podium-tilt, 0deg)));
+  }
+
+  .crew-member:hover {
+    transform: translate(calc(var(--px) * 6px), calc(var(--py) * 2px)) !important;
+  }
+
+  .crew-member--tree:hover {
+    transform: translate(calc(-50% + var(--px) * 4px), calc(var(--py) * 2px)) !important;
+  }
+
+  .podium-elf:hover {
+    transform: none;
+  }
+}
+
+@media (hover: none) and (max-width: 560px) {
+  .basement-scatter .polaroid:hover {
+    transform: rotate(calc(var(--card-rotation, 0deg) * 0.52));
   }
 }

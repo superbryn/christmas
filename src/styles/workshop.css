@@ -553,6 +553,10 @@
   transform: translateX(calc(var(--px) * -6px));
 }
 
+.hero-village-bg--mobile {
+  display: none;
+}
+
 .village-win {
   animation: win-flicker 3.6s ease-in-out infinite alternate;
 }
@@ -1007,13 +1011,34 @@
 }
 
 @media (max-width: 780px) {
+  .workshop-hero {
+    min-height: clamp(600px, 88svh, 760px);
+  }
+
+  .hero-village-bg--desktop {
+    display: none;
+  }
+
+  .hero-village-bg--mobile {
+    display: block;
+    bottom: 66px;
+    height: clamp(190px, 30vh, 250px);
+  }
+
   .sleigh-flight-track {
-    top: 32px;
-    width: 220px;
+    top: 38px;
+    width: 212px;
+  }
+
+  .hero-moon-wrap {
+    top: 52px;
+    right: 22px;
+    width: 60px;
   }
 
   .pixel-hero-title {
-    top: 172px;
+    top: clamp(150px, 21svh, 192px);
+    gap: 10px;
   }
 
   .edge-pine {
@@ -1028,7 +1053,7 @@
 
   .diorama-stage {
     margin-top: 0;
-    height: 300px;
+    height: 312px;
   }
 
   .prop-wrap--lamp {
@@ -1068,46 +1093,123 @@
   }
 
   .fg-gift-wrap--left {
-    width: 100px;
-    bottom: -30px;
+    width: 88px;
+    bottom: -24px;
   }
 
   .fg-gift-wrap--right {
-    width: 100px;
-    bottom: -30px;
+    width: 88px;
+    bottom: -24px;
   }
 }
 
 @media (max-width: 460px) {
+  .workshop-hero {
+    min-height: clamp(580px, 84svh, 720px);
+  }
+
+  .sleigh-flight-track {
+    top: 40px;
+    width: 194px;
+  }
+
+  .hero-moon-wrap {
+    top: 52px;
+    right: 18px;
+    width: 54px;
+  }
+
+  .hero-village-bg--mobile {
+    bottom: 78px;
+    height: 205px;
+  }
+
   .pixel-hero-title {
-    top: 158px;
+    top: clamp(146px, 21svh, 178px);
+    gap: 10px;
+    width: min(94vw, 420px);
   }
 
   .pixel-hero-title__heading {
-    font-size: 1.75rem;
-    white-space: normal;
+    font-size: clamp(1.75rem, 7.6vw, 2.2rem);
+    white-space: nowrap;
+  }
+
+  .pixel-ribbon {
+    width: clamp(216px, 58vw, 248px);
+    height: 50px;
+  }
+
+  .pixel-ribbon__text {
+    font-size: 1.28rem;
+    letter-spacing: 0.16em;
+    text-indent: 0.16em;
+  }
+
+  .pixel-holly {
+    width: 38px;
+  }
+
+  .showcase-hint {
+    font-size: 0.72rem;
+    padding: 6px 12px;
   }
 
   .diorama-stage {
-    height: 264px;
+    height: 300px;
   }
 
+  .prop-wrap--lamp,
   .crew-member--elf-left,
   .crew-member--elf-glasses {
     display: none;
   }
 
+  .snow-light-pool--lamp-l,
+  .snow-light-pool--lamp-r {
+    display: none;
+  }
+
   .crew-member--tree {
-    width: 196px;
+    width: 222px;
+    bottom: 48px;
+  }
+
+  .crew-member--tux {
+    left: 55%;
+    width: 56px;
+    bottom: 38px;
   }
 
   .crew-member--host {
-    width: 76px;
-    left: 4%;
+    width: 70px;
+    left: 6px;
+    bottom: 52px;
   }
 
   .crew-member--elf-smile {
-    width: 86px;
-    right: 3%;
+    width: 76px;
+    right: 6px;
+    bottom: 52px;
+  }
+
+  .fg-snow-mound {
+    width: 140px;
+    height: 52px;
+    bottom: -18px;
+  }
+
+  .fg-gift-wrap--left {
+    width: 70px;
+    left: -10px;
+    bottom: -22px;
+    opacity: 0.86;
+  }
+
+  .fg-gift-wrap--right {
+    width: 70px;
+    right: -10px;
+    bottom: -22px;
+    opacity: 0.86;
   }
 }

@@ -76,7 +76,9 @@ export function SnowfallLayer({ gustKey }: SnowfallLayerProps) {
     let flakes: Snowflake[] = []
 
     const createFlakes = () => {
-      const targetCount = Math.min(185, Math.max(85, Math.round((width * height) / 7600)))
+      const maxCount = width < 640 ? 95 : 185
+      const minCount = width < 640 ? 55 : 85
+      const targetCount = Math.min(maxCount, Math.max(minCount, Math.round((width * height) / 7600)))
       flakes = Array.from({ length: targetCount }, () => {
         const pick = Math.random()
         const layer: 0 | 1 | 2 | 3 =
@@ -125,15 +127,26 @@ export function SnowfallLayer({ gustKey }: SnowfallLayerProps) {
     }
 
     const resize = () => {
-      width = window.innerWidth
-      height = window.innerHeight
+      const nextWidth = window.innerWidth
+      const nextHeight = window.innerHeight
+      // Mobile browsers fire resize when the address bar collapses/expands on scroll;
+      // avoid resetting flake positions for small height-only shifts.
+      const shouldRegenerate =
+        flakes.length === 0 ||
+        Math.abs(nextWidth - width) > 2 ||
+        Math.abs(nextHeight - height) > 160
+
+      width = nextWidth
+      height = nextHeight
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       canvas.width = Math.floor(width * dpr)
       canvas.height = Math.floor(height * dpr)
       canvas.style.width = `${width}px`
       canvas.style.height = `${height}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      createFlakes()
+      if (shouldRegenerate) {
+        createFlakes()
+      }
     }
 
     const handlePointerMove = (e: PointerEvent) => {

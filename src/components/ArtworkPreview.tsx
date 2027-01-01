@@ -39,6 +39,11 @@ export function ArtworkPreview({
         src={resolvedImage}
         alt={`Screenshot of ${submission.title} by ${submission.author}`}
         className="artwork-img"
+        style={{
+          objectFit: submission.imageFit ?? 'cover',
+          objectPosition: submission.imagePosition ?? 'center',
+          backgroundColor: submission.imageBg,
+        }}
         loading={expanded ? 'eager' : 'lazy'}
       />
     )

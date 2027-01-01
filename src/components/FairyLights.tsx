@@ -17,7 +17,11 @@ const BULBS = [
 export function FairyLights() {
   return (
     <div className="fairy-lights" aria-hidden="true">
-      <svg viewBox="0 0 1440 76" preserveAspectRatio="none" className="fairy-lights__svg">
+      <svg
+        viewBox="0 0 1440 76"
+        preserveAspectRatio="xMidYMin slice"
+        className="fairy-lights__svg"
+      >
         <path
           d="M0,12 Q240,66 486,16 T946,17 T1440,12"
           fill="none"

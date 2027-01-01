@@ -137,7 +137,7 @@ export function WorkshopHero({ onExplore }: WorkshopHeroProps) {
         <svg
           className="hero-aurora-svg"
           viewBox="0 0 1440 420"
-          preserveAspectRatio="none"
+          preserveAspectRatio="xMidYMid slice"
         >
           <defs>
             <linearGradient id="au-green" x1="0" y1="0" x2="0" y2="1">
@@ -228,9 +228,9 @@ export function WorkshopHero({ onExplore }: WorkshopHeroProps) {
 
       {/* Smooth Sculpted Twin Alpine Mountain Peaks + Valley Forest + Hilltop Village */}
       <svg
-        className="hero-village-bg"
+        className="hero-village-bg hero-village-bg--desktop"
         viewBox="0 0 1440 360"
-        preserveAspectRatio="none"
+        preserveAspectRatio="xMidYMax slice"
         aria-hidden="true"
       >
         <defs>
@@ -413,6 +413,96 @@ export function WorkshopHero({ onExplore }: WorkshopHeroProps) {
           d="M0,262 Q210,214 430,252 Q720,286 1020,244 Q1260,216 1440,254 L1440,360 L0,360 Z"
           fill="url(#hill-blue-mid)"
         />
+      </svg>
+
+      {/* Compact proportion-locked Alpine Village SVG for mobile phones */}
+      <svg
+        className="hero-village-bg hero-village-bg--mobile"
+        viewBox="0 0 460 240"
+        preserveAspectRatio="xMidYMax slice"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="m-pk-snow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#9cc2ea" />
+            <stop offset="100%" stopColor="#4269a0" />
+          </linearGradient>
+          <linearGradient id="m-pk-shade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#264a84" />
+            <stop offset="100%" stopColor="#0f2347" />
+          </linearGradient>
+          <linearGradient id="m-hill-far" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#1b3b70" />
+            <stop offset="100%" stopColor="#0e2245" />
+          </linearGradient>
+          <linearGradient id="m-hill-mid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#2d548c" />
+            <stop offset="56%" stopColor="#183462" />
+            <stop offset="100%" stopColor="#0b1c3a" />
+          </linearGradient>
+          <radialGradient id="m-win-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#ffe599" stopOpacity="0.95" />
+            <stop offset="48%" stopColor="#f0b64d" stopOpacity="0.38" />
+            <stop offset="100%" stopColor="#f0b64d" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        {/* Left Peak */}
+        <path d="M-10,192 Q56,96 122,42 Q186,92 258,186 L258,240 L-10,240 Z" fill="url(#m-pk-shade)" />
+        <path d="M122,42 Q98,78 72,110 Q92,102 108,112 Q118,86 126,96 Q138,80 148,94 Q134,64 122,42 Z" fill="url(#m-pk-snow)" opacity="0.88" />
+
+        {/* Right Peak */}
+        <path d="M210,190 Q278,94 348,46 Q414,96 476,188 L476,240 L210,240 Z" fill="url(#m-pk-shade)" />
+        <path d="M348,46 Q322,82 296,114 Q316,104 334,114 Q342,88 352,98 Q364,82 374,96 Q360,68 348,46 Z" fill="url(#m-pk-snow)" opacity="0.88" />
+
+        {/* Connecting ridge */}
+        <path d="M0,152 Q82,112 162,140 Q232,162 308,136 Q388,108 460,138 L460,240 L0,240 Z" fill="url(#m-hill-far)" />
+
+        {/* Left storybook cottage */}
+        <g>
+          <ellipse cx="78" cy="136" rx="34" ry="10" fill="url(#m-win-glow)" opacity="0.52" />
+          <circle cx="78" cy="118" r="24" fill="url(#m-win-glow)" />
+          <polygon points="48,134 55,112 62,134" fill="#0d2240" />
+          <path d="M51,122 L55,112 L59,122 Z" fill="#cfe2f5" />
+          <rect x="62" y="114" width="32" height="21" rx="1" fill="#1b2c48" stroke="#0b1629" strokeWidth="1" />
+          <polygon points="56,116 78,97 100,116" fill="#e8f2fc" stroke="#0d1c36" strokeWidth="1" />
+          <rect x="86" y="99" width="5" height="9" fill="#3a2826" />
+          <rect x="85" y="98" width="7" height="2.4" rx="1" fill="#f0f6fc" />
+          <circle cx="88" cy="90" r="3" fill="rgba(226, 238, 255, 0.44)" className="hill-smoke" />
+          <rect x="67" y="120" width="6.5" height="6.5" fill="#ffdc7a" className="village-win" />
+          <rect x="82" y="120" width="6.5" height="6.5" fill="#ffdc7a" className="village-win village-win--alt" />
+          <path d="M75,135 L75,127 A3,3 0 0 1 81,127 L81,135 Z" fill="#3d241c" />
+        </g>
+
+        {/* Right chapel + chalet */}
+        <g>
+          <ellipse cx="378" cy="128" rx="38" ry="11" fill="url(#m-win-glow)" opacity="0.5" />
+          <circle cx="378" cy="106" r="24" fill="url(#m-win-glow)" />
+          <line x1="378" y1="64" x2="378" y2="73" stroke="#f0c46c" strokeWidth="1.5" strokeLinecap="round" />
+          <line x1="375" y1="67.5" x2="381" y2="67.5" stroke="#f0c46c" strokeWidth="1.5" strokeLinecap="round" />
+          <rect x="368" y="98" width="20" height="30" fill="#182a47" stroke="#0a162b" strokeWidth="1" />
+          <polygon points="363,100 378,72 393,100" fill="#e8f2fc" stroke="#0d1c36" strokeWidth="1" />
+          <circle cx="378" cy="107" r="3.6" fill="#ffe18a" className="village-win" />
+          <path d="M374.5,128 L374.5,118 A3.5,3.5 0 0 1 381.5,118 L381.5,128 Z" fill="#ffcf66" className="village-win village-win--alt" />
+
+          <rect x="396" y="114" width="26" height="18" rx="1" fill="#1b2c48" stroke="#0b1629" strokeWidth="1" />
+          <polygon points="392,116 409,101 426,116" fill="#e6f0fa" stroke="#0d1c36" strokeWidth="1" />
+          <rect x="401" y="119" width="5.5" height="5.5" fill="#ffd97d" className="village-win village-win--alt" />
+          <rect x="411" y="119" width="5.5" height="5.5" fill="#ffd97d" className="village-win" />
+        </g>
+
+        {/* Frosted pines silhouette */}
+        <g fill="#0b1d3a">
+          <polygon points="10,168 24,116 38,168" />
+          <polygon points="106,170 120,126 134,170" />
+          <polygon points="142,172 154,138 166,172" />
+          <polygon points="300,170 314,126 328,170" />
+          <polygon points="334,168 346,134 358,168" />
+          <polygon points="424,166 440,114 456,166" />
+        </g>
+
+        {/* Rolling snow hill behind crew */}
+        <path d="M0,172 Q96,144 210,168 Q336,184 460,158 L460,240 L0,240 Z" fill="url(#m-hill-mid)" />
       </svg>
 
       {/* The Festive Workshop Diorama Stage */}

@@ -108,7 +108,7 @@ export function UndergroundPodium({
         <svg
           className="ug-roots"
           viewBox="0 0 1440 120"
-          preserveAspectRatio="none"
+          preserveAspectRatio="xMidYMin slice"
         >
           <path
             d="M110,0 Q120,42 96,78 Q88,92 104,110 M240,0 Q228,36 254,68 M510,0 Q522,38 498,70 Q490,82 472,94 M920,0 Q906,44 934,82 M1180,0 Q1196,46 1170,88 M1320,0 Q1306,38 1330,72"
@@ -136,7 +136,7 @@ export function UndergroundPodium({
       <svg
         className="ug-bulbs"
         viewBox="0 0 1440 110"
-        preserveAspectRatio="none"
+        preserveAspectRatio="xMidYMin slice"
         aria-hidden="true"
       >
         <defs>
