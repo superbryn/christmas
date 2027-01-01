@@ -1,0 +1,63 @@
+@import './styles/board.css';
+@import './styles/workshop.css';
+@import './styles/basement.css';
+
+:root {
+  color-scheme: dark;
+  --spruce-deep: #091224;
+  --spruce-mid: #0d1a33;
+  --spruce-lit: #132544;
+  --paper-cream: #f4efe6;
+  --paper-frost: #eef4f5;
+  --ink-dark: #191c1a;
+  --ink-muted: #4b5550;
+  --accent-crimson: #c9332b;
+  --accent-holly: #26613e;
+  --accent-amber: #f0c46c;
+  --accent-ivory: #e8e4dc;
+  --font-display: 'Special Elite', 'Courier New', monospace;
+  --font-pixel: 'Pixelify Sans', 'Courier New', monospace;
+  --font-hand: 'Caveat', 'Segoe Script', cursive;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--spruce-deep);
+  color: var(--paper-cream);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px dashed var(--accent-amber);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
