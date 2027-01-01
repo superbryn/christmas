@@ -204,6 +204,11 @@
   z-index: 0;
 }
 
+/* Transparent on desktop so side avatars keep exact absolute stage placement */
+.podium-mobile-pair {
+  display: contents;
+}
+
 .podium-elf {
   position: absolute;
   top: 410px;
@@ -733,9 +738,44 @@
    ============================================================ */
 
 @media (max-width: 1180px) {
-  .bs-lamp,
-  .podium-elf {
+  .bs-lamp {
     display: none;
+  }
+
+  /* Show all 4 Hall of Winners avatars cleanly above 1st Place & below Honorable Mentions */
+  .podium-mobile-pair {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: clamp(28px, 9vw, 84px);
+    max-width: 440px;
+    margin: 0 auto 20px;
+  }
+
+  .podium-mobile-pair--bottom {
+    margin: 34px auto 0;
+  }
+
+  .podium-elf {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: clamp(92px, 24vw, 128px);
+    flex-shrink: 0;
+  }
+
+  .podium-elf--reindeer {
+    width: clamp(96px, 25vw, 134px);
+  }
+
+  .podium-elf--grinch {
+    width: clamp(78px, 20vw, 108px);
+  }
+
+  .ug-crew-img {
+    filter: none;
   }
 
   .wood-corkboard {

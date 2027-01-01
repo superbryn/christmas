@@ -189,46 +189,30 @@ export function UndergroundPodium({
       <div className="podium-stage">
         <div className="ug-bay-glow" aria-hidden="true" />
 
-        {/* Playful side elf stickers flanking the winners hall */}
-        <figure className="podium-elf podium-elf--left" aria-hidden="true">
-          <span className="ug-crew-shadow" />
-          <img
-            src="/stickers/elf-gift.webp"
-            alt=""
-            className="ug-crew-img"
-            loading="lazy"
-          />
-        </figure>
+        {/* Playful side elf stickers flanking the winners hall (paired neatly above/below on mobile) */}
+        <div className="podium-mobile-pair podium-mobile-pair--top" aria-hidden="true">
+          <figure className="podium-elf podium-elf--left">
+            <span className="ug-crew-shadow" />
+            <img
+              src="/stickers/elf-gift.webp"
+              alt=""
+              className="ug-crew-img"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
 
-        <figure className="podium-elf podium-elf--right" aria-hidden="true">
-          <span className="ug-crew-shadow" />
-          <img
-            src="/stickers/elf-mustache.webp"
-            alt=""
-            className="ug-crew-img"
-            loading="lazy"
-          />
-        </figure>
-
-        <figure className="podium-elf podium-elf--reindeer" aria-hidden="true">
-          <span className="ug-crew-shadow" />
-          <img
-            src="/stickers/reindeer-crew.webp"
-            alt=""
-            className="ug-crew-img"
-            loading="lazy"
-          />
-        </figure>
-
-        <figure className="podium-elf podium-elf--grinch" aria-hidden="true">
-          <span className="ug-crew-shadow" />
-          <img
-            src="/stickers/grinch-crew.webp"
-            alt=""
-            className="ug-crew-img"
-            loading="lazy"
-          />
-        </figure>
+          <figure className="podium-elf podium-elf--right">
+            <span className="ug-crew-shadow" />
+            <img
+              src="/stickers/elf-mustache.webp"
+              alt=""
+              className="ug-crew-img"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
 
         {/* Tier 1: Dead-center 1st Place Champion */}
         {first && (
@@ -380,6 +364,30 @@ export function UndergroundPodium({
             </div>
           </div>
         )}
+
+        <div className="podium-mobile-pair podium-mobile-pair--bottom" aria-hidden="true">
+          <figure className="podium-elf podium-elf--reindeer">
+            <span className="ug-crew-shadow" />
+            <img
+              src="/stickers/reindeer-crew.webp"
+              alt=""
+              className="ug-crew-img"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+
+          <figure className="podium-elf podium-elf--grinch">
+            <span className="ug-crew-shadow" />
+            <img
+              src="/stickers/grinch-crew.webp"
+              alt=""
+              className="ug-crew-img"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
       </div>
 
       {/* Transition threshold stepping down into everyone else's basement board */}
