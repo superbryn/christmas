@@ -45,6 +45,7 @@ export function ArtworkPreview({
           backgroundColor: submission.imageBg,
         }}
         loading={expanded ? 'eager' : 'lazy'}
+        decoding="async"
       />
     )
   }

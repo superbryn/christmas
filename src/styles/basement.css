@@ -4,8 +4,7 @@
 
 /* Fade outdoor snowfall smoothly as user scrolls underground */
 .snowfall-layer {
-  opacity: var(--snow-opacity, 1);
-  transition: opacity 180ms linear;
+  opacity: 1;
 }
 
 /* ============================================================
@@ -476,6 +475,8 @@
   width: 100%;
   min-height: 100svh;
   overflow: hidden;
+  overflow-anchor: none;
+  scroll-margin-top: 0;
   padding: clamp(32px, 4vw, 48px) clamp(16px, 4vw, 56px) clamp(76px, 8.8vw, 108px);
   z-index: 6;
   display: flex;
@@ -756,6 +757,22 @@
     height: 50px;
   }
 
+  .ug-bulb {
+    animation: none;
+  }
+
+  .ug-bay-glow {
+    filter: none;
+  }
+
+  /* Replace 3000px-tall SVG feTurbulence tile with warm flat-gradient corkboard on mobile */
+  .wood-corkboard {
+    min-height: auto;
+    background-image:
+      radial-gradient(ellipse 80% 35% at 50% 8%, rgba(255, 206, 120, 0.14), transparent 64%),
+      linear-gradient(180deg, #563922 0%, #482e1b 52%, #3c2515 100%);
+  }
+
   .ug-heading {
     margin: -8px auto 12px;
     padding: 0 30px;
@@ -849,6 +866,10 @@
     bottom: auto;
     width: calc(100% + 32px);
     margin: 0 -16px;
+  }
+
+  .bs-shelf-img {
+    filter: none;
   }
 }
 

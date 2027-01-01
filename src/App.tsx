@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import rawSubmissions from './data/submissions.json'
 import type { Submission } from './types/submission'
 import { shuffleSubmissions } from './utils/board'
@@ -6,7 +6,6 @@ import { BasementShelf, DeskLamp } from './components/BasementProps'
 import { BoardHeader } from './components/BoardHeader'
 import { FairyLights } from './components/FairyLights'
 import { PolaroidCard } from './components/PolaroidCard'
-import { SnowfallLayer } from './components/SnowfallLayer'
 import { SubmissionModal } from './components/SubmissionModal'
 import { UndergroundPodium } from './components/UndergroundPodium'
 import { WorkshopHero } from './components/WorkshopHero'
@@ -23,24 +22,6 @@ export function App() {
   const [repinSeed, setRepinSeed] = useState(0)
   const [page, setPage] = useState(0)
   const [selectedId, setSelectedId] = useState<string | null>(null)
-
-  // Gently fade out outdoor snowfall as the user descends underground
-  useEffect(() => {
-    const updateSnow = () => {
-      const vh = window.innerHeight || 800
-      const progress = Math.min(1, Math.max(0, window.scrollY / (vh * 0.92)))
-      const opacity = Math.max(0, 1 - progress * 1.15)
-      document.documentElement.style.setProperty('--snow-opacity', opacity.toFixed(3))
-    }
-
-    updateSnow()
-    window.addEventListener('scroll', updateSnow, { passive: true })
-    window.addEventListener('resize', updateSnow, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', updateSnow)
-      window.removeEventListener('resize', updateSnow)
-    }
-  }, [])
 
   const shuffledBasement = useMemo(
     () => shuffleSubmissions(BASEMENT_ENTRIES, repinSeed),
@@ -72,6 +53,24 @@ export function App() {
     document.getElementById('winners')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
+  const handlePageChange = (nextPage: number, trigger?: HTMLButtonElement | null) => {
+    trigger?.blur()
+    const normalized = ((nextPage % pageCount) + pageCount) % pageCount
+    const showcase = document.getElementById('showcase')
+    if (showcase) {
+      const rect = showcase.getBoundingClientRect()
+      const shouldScroll =
+        rect.top < 0 || (window.matchMedia?.('(max-width: 860px)').matches ?? false)
+      if (shouldScroll) {
+        // Scroll to the top of #showcase BEFORE swapping page height so the shorter
+        // Page 2 never clamps or triggers scroll-anchoring offsets below the viewport.
+        const targetTop = Math.max(0, Math.round(rect.top + window.scrollY))
+        window.scrollTo({ top: targetTop, behavior: 'instant' })
+      }
+    }
+    setPage(normalized)
+  }
+
   const handlePrev = () => {
     if (navigableSubmissions.length <= 1 || selectedIndex < 0) return
     const nextIdx =
@@ -87,13 +86,10 @@ export function App() {
 
   return (
     <main className="corkboard">
-      <div className="corkboard__frame" aria-hidden="true" />
-      <div className="corkboard__ambient" aria-hidden="true" />
-      <SnowfallLayer gustKey={repinSeed} />
       <FairyLights />
 
-      {/* Layer 1: Above ground — Northern winter night sky & clickable flying sleigh */}
-      <WorkshopHero onExplore={handleExplore} />
+      {/* Layer 1: Above ground — Northern winter night sky, contained snow & clickable flying sleigh */}
+      <WorkshopHero onExplore={handleExplore} gustKey={repinSeed} />
 
       {/* Layer 2: Underground — 1st, 2nd, 2x 3rd place & 3 honorable mentions */}
       <div id="winners">
@@ -134,7 +130,7 @@ export function App() {
                 <button
                   type="button"
                   className="pager-arrow"
-                  onClick={() => setPage((p) => (p - 1 + pageCount) % pageCount)}
+                  onClick={(e) => handlePageChange(safePage - 1, e.currentTarget)}
                   aria-label="Previous board page"
                 >
                   ←
@@ -145,7 +141,7 @@ export function App() {
                       key={i}
                       type="button"
                       className={`pager-dot ${i === safePage ? 'is-active' : ''}`}
-                      onClick={() => setPage(i)}
+                      onClick={(e) => handlePageChange(i, e.currentTarget)}
                       aria-label={`Show board page ${i + 1}`}
                       aria-current={i === safePage ? 'page' : undefined}
                     />
@@ -154,7 +150,7 @@ export function App() {
                 <button
                   type="button"
                   className="pager-arrow"
-                  onClick={() => setPage((p) => (p + 1) % pageCount)}
+                  onClick={(e) => handlePageChange(safePage + 1, e.currentTarget)}
                   aria-label="Next board page"
                 >
                   →

@@ -37,13 +37,13 @@ body {
   font-family: var(--font-mono);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
-  scroll-behavior: smooth;
 }
 
 button,
 a {
   font-family: inherit;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 button:focus-visible,

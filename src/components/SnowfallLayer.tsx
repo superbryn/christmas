@@ -17,39 +17,72 @@ interface SnowfallLayerProps {
   gustKey: number
 }
 
-function drawCrystal(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  r: number,
-  angle: number,
-) {
-  ctx.save()
-  ctx.translate(x, y)
-  ctx.rotate(angle)
-  ctx.strokeStyle = 'rgba(242, 250, 255, 0.92)'
-  ctx.lineWidth = Math.max(0.75, r * 0.16)
-  ctx.lineCap = 'round'
-  for (let i = 0; i < 3; i += 1) {
-    ctx.rotate(Math.PI / 3)
+function makeSprite(size: number, drawFn: (ctx: CanvasRenderingContext2D, half: number) => void) {
+  const c = document.createElement('canvas')
+  c.width = size
+  c.height = size
+  const ctx = c.getContext('2d')
+  if (ctx) drawFn(ctx, size / 2)
+  return c
+}
+
+function buildSprites() {
+  const dust = makeSprite(16, (ctx, half) => {
+    ctx.fillStyle = '#e8f3ff'
     ctx.beginPath()
-    ctx.moveTo(-r, 0)
-    ctx.lineTo(r, 0)
-    ctx.stroke()
-    // tiny crystal barbs
-    const b = r * 0.42
+    ctx.arc(half, half, half * 0.65, 0, Math.PI * 2)
+    ctx.fill()
+  })
+
+  const softFlake = makeSprite(32, (ctx, half) => {
+    const g = ctx.createRadialGradient(half, half, 0.5, half, half, half)
+    g.addColorStop(0, 'rgba(255, 255, 255, 0.98)')
+    g.addColorStop(0.45, 'rgba(226, 240, 255, 0.58)')
+    g.addColorStop(1, 'rgba(226, 240, 255, 0)')
+    ctx.fillStyle = g
     ctx.beginPath()
-    ctx.moveTo(r * 0.56, 0)
-    ctx.lineTo(r * 0.56 + b * 0.55, -b * 0.55)
-    ctx.moveTo(r * 0.56, 0)
-    ctx.lineTo(r * 0.56 + b * 0.55, b * 0.55)
-    ctx.moveTo(-r * 0.56, 0)
-    ctx.lineTo(-r * 0.56 - b * 0.55, -b * 0.55)
-    ctx.moveTo(-r * 0.56, 0)
-    ctx.lineTo(-r * 0.56 - b * 0.55, b * 0.55)
-    ctx.stroke()
-  }
-  ctx.restore()
+    ctx.arc(half, half, half, 0, Math.PI * 2)
+    ctx.fill()
+  })
+
+  const bokeh = makeSprite(48, (ctx, half) => {
+    const g = ctx.createRadialGradient(half, half, 1, half, half, half)
+    g.addColorStop(0, 'rgba(244, 250, 255, 0.9)')
+    g.addColorStop(0.55, 'rgba(206, 228, 250, 0.34)')
+    g.addColorStop(1, 'rgba(206, 228, 250, 0)')
+    ctx.fillStyle = g
+    ctx.beginPath()
+    ctx.arc(half, half, half, 0, Math.PI * 2)
+    ctx.fill()
+  })
+
+  const crystal = makeSprite(48, (ctx, half) => {
+    const r = half * 0.82
+    ctx.translate(half, half)
+    ctx.strokeStyle = 'rgba(242, 250, 255, 0.95)'
+    ctx.lineWidth = 2.4
+    ctx.lineCap = 'round'
+    for (let i = 0; i < 3; i += 1) {
+      ctx.rotate(Math.PI / 3)
+      ctx.beginPath()
+      ctx.moveTo(-r, 0)
+      ctx.lineTo(r, 0)
+      ctx.stroke()
+      const b = r * 0.42
+      ctx.beginPath()
+      ctx.moveTo(r * 0.56, 0)
+      ctx.lineTo(r * 0.56 + b * 0.55, -b * 0.55)
+      ctx.moveTo(r * 0.56, 0)
+      ctx.lineTo(r * 0.56 + b * 0.55, b * 0.55)
+      ctx.moveTo(-r * 0.56, 0)
+      ctx.lineTo(-r * 0.56 - b * 0.55, -b * 0.55)
+      ctx.moveTo(-r * 0.56, 0)
+      ctx.lineTo(-r * 0.56 - b * 0.55, b * 0.55)
+      ctx.stroke()
+    }
+  })
+
+  return [dust, softFlake, crystal, bokeh] as const
 }
 
 export function SnowfallLayer({ gustKey }: SnowfallLayerProps) {
@@ -70,30 +103,38 @@ export function SnowfallLayer({ gustKey }: SnowfallLayerProps) {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
+    // On mobile phones, skip the 60fps Canvas2D loop entirely — WorkshopHero renders
+    // a zero-JS pure-CSS GPU-composited snowfall inside the hero with zero jitter.
+    const isMobileViewport = window.matchMedia?.('(max-width: 780px)').matches ?? false
+    if (isMobileViewport) {
+      canvas.style.display = 'none'
+      return
+    }
+
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+    const finePointer = window.matchMedia?.('(pointer: fine)').matches ?? false
+    const sprites = buildSprites()
     let width = 0
     let height = 0
     let flakes: Snowflake[] = []
 
     const createFlakes = () => {
-      const maxCount = width < 640 ? 95 : 185
-      const minCount = width < 640 ? 55 : 85
-      const targetCount = Math.min(maxCount, Math.max(minCount, Math.round((width * height) / 7600)))
+      const targetCount = Math.min(96, Math.max(54, Math.round((width * height) / 10800)))
       flakes = Array.from({ length: targetCount }, () => {
         const pick = Math.random()
         const layer: 0 | 1 | 2 | 3 =
-          pick < 0.42 ? 0 : pick < 0.78 ? 1 : pick < 0.91 ? 2 : 3
+          pick < 0.44 ? 0 : pick < 0.8 ? 1 : pick < 0.92 ? 2 : 3
         return {
           x: Math.random() * width,
           y: Math.random() * height,
           r:
             layer === 0
-              ? 0.8 + Math.random() * 1.1
+              ? 1.0 + Math.random() * 1.1
               : layer === 1
-                ? 1.5 + Math.random() * 1.7
+                ? 2.2 + Math.random() * 2.2
                 : layer === 2
-                  ? 3.8 + Math.random() * 3.2
-                  : 5.5 + Math.random() * 6.5,
+                  ? 4.2 + Math.random() * 3.0
+                  : 6.0 + Math.random() * 6.5,
           speed:
             layer === 0
               ? 12 + Math.random() * 12
@@ -115,26 +156,28 @@ export function SnowfallLayer({ gustKey }: SnowfallLayerProps) {
           spinSpeed: (Math.random() - 0.5) * 0.85,
           opacity:
             layer === 0
-              ? 0.22 + Math.random() * 0.24
+              ? 0.24 + Math.random() * 0.24
               : layer === 1
-                ? 0.42 + Math.random() * 0.34
+                ? 0.46 + Math.random() * 0.34
                 : layer === 2
-                  ? 0.46 + Math.random() * 0.32
-                  : 0.14 + Math.random() * 0.16,
+                  ? 0.5 + Math.random() * 0.3
+                  : 0.16 + Math.random() * 0.16,
           layer,
         }
       })
     }
 
     const resize = () => {
-      const nextWidth = window.innerWidth
-      const nextHeight = window.innerHeight
-      // Mobile browsers fire resize when the address bar collapses/expands on scroll;
-      // avoid resetting flake positions for small height-only shifts.
-      const shouldRegenerate =
+      const parent = canvas.parentElement
+      const nextWidth = parent?.clientWidth || window.innerWidth
+      const nextHeight = parent?.clientHeight || window.innerHeight
+      // Only resize the backing bitmap when dimensions meaningfully change
+      const shouldResize =
         flakes.length === 0 ||
         Math.abs(nextWidth - width) > 2 ||
-        Math.abs(nextHeight - height) > 160
+        Math.abs(nextHeight - height) > 120
+
+      if (!shouldResize) return
 
       width = nextWidth
       height = nextHeight
@@ -144,14 +187,11 @@ export function SnowfallLayer({ gustKey }: SnowfallLayerProps) {
       canvas.style.width = `${width}px`
       canvas.style.height = `${height}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      if (shouldRegenerate) {
-        createFlakes()
-      }
+      createFlakes()
     }
 
     const handlePointerMove = (e: PointerEvent) => {
-      if (!width) return
-      // Gentle pointer-induced breeze between -1 and +1
+      if (!width || e.pointerType !== 'mouse') return
       windTargetRef.current = (e.clientX / width - 0.5) * 2
     }
 
@@ -189,32 +229,17 @@ export function SnowfallLayer({ gustKey }: SnowfallLayerProps) {
           if (f.x < -pad) f.x = width + pad - 2
         }
 
+        const sprite = sprites[f.layer]
+        const size = f.r * 2
         ctx.globalAlpha = f.opacity
         if (f.layer === 2) {
-          drawCrystal(ctx, f.x, f.y, f.r, f.spin)
-        } else if (f.layer === 3) {
-          const g = ctx.createRadialGradient(f.x, f.y, 0.4, f.x, f.y, f.r)
-          g.addColorStop(0, 'rgba(244, 250, 255, 0.9)')
-          g.addColorStop(0.55, 'rgba(206, 228, 250, 0.36)')
-          g.addColorStop(1, 'rgba(206, 228, 250, 0)')
-          ctx.fillStyle = g
-          ctx.beginPath()
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2)
-          ctx.fill()
-        } else if (f.layer === 1) {
-          const g = ctx.createRadialGradient(f.x, f.y, 0.2, f.x, f.y, f.r * 1.45)
-          g.addColorStop(0, 'rgba(255, 255, 255, 0.96)')
-          g.addColorStop(0.6, 'rgba(222, 238, 255, 0.52)')
-          g.addColorStop(1, 'rgba(222, 238, 255, 0)')
-          ctx.fillStyle = g
-          ctx.beginPath()
-          ctx.arc(f.x, f.y, f.r * 1.45, 0, Math.PI * 2)
-          ctx.fill()
+          ctx.save()
+          ctx.translate(f.x, f.y)
+          ctx.rotate(f.spin)
+          ctx.drawImage(sprite, -f.r, -f.r, size, size)
+          ctx.restore()
         } else {
-          ctx.fillStyle = '#e8f3ff'
-          ctx.beginPath()
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2)
-          ctx.fill()
+          ctx.drawImage(sprite, f.x - f.r, f.y - f.r, size, size)
         }
       }
       ctx.globalAlpha = 1
@@ -222,7 +247,7 @@ export function SnowfallLayer({ gustKey }: SnowfallLayerProps) {
 
     resize()
     window.addEventListener('resize', resize, { passive: true })
-    if (!reduceMotion) {
+    if (!reduceMotion && finePointer) {
       window.addEventListener('pointermove', handlePointerMove, { passive: true })
     }
 
@@ -235,16 +260,59 @@ export function SnowfallLayer({ gustKey }: SnowfallLayerProps) {
 
     let rafId = 0
     let lastTime = performance.now()
+    let inView = true
+    let tabHidden = document.hidden
+
+    const syncRunning = () => {
+      const shouldRun = inView && !tabHidden
+      if (!shouldRun && rafId) {
+        cancelAnimationFrame(rafId)
+        rafId = 0
+      } else if (shouldRun && !rafId) {
+        lastTime = performance.now()
+        rafId = requestAnimationFrame(loop)
+      }
+    }
+
     const loop = (now: number) => {
+      if (!inView || tabHidden) {
+        rafId = 0
+        return
+      }
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000))
       lastTime = now
       draw(now / 1000, dt, true)
       rafId = requestAnimationFrame(loop)
     }
+
+    const handleVisibility = () => {
+      tabHidden = document.hidden
+      syncRunning()
+    }
+
+    // Automatically stop Canvas2D loop the moment the hero scrolls off-screen
+    const observer =
+      typeof IntersectionObserver !== 'undefined' && canvas.parentElement
+        ? new IntersectionObserver(
+            (entries) => {
+              inView = entries[0]?.isIntersecting ?? true
+              syncRunning()
+            },
+            { threshold: 0 },
+          )
+        : null
+
+    if (observer && canvas.parentElement) {
+      observer.observe(canvas.parentElement)
+    }
+
+    document.addEventListener('visibilitychange', handleVisibility)
     rafId = requestAnimationFrame(loop)
 
     return () => {
       cancelAnimationFrame(rafId)
+      observer?.disconnect()
+      document.removeEventListener('visibilitychange', handleVisibility)
       window.removeEventListener('resize', resize)
       window.removeEventListener('pointermove', handlePointerMove)
     }
